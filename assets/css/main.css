@@ -532,6 +532,105 @@ main { display: block; }
   .hero-fig svg { width: 230%; max-width: none; margin-left: -88%; }
 }
 
+/* Home: portrait in the margin column, drawn as a tensor node whose open leg leads to the caption */
+.hero-intro {
+  display: grid;
+  grid-template-columns: var(--margin-col) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+  align-items: start;
+}
+.portrait { margin: 0; padding-top: 0.6rem; text-align: center; }
+.portrait-frame { position: relative; aspect-ratio: 1; }
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.5rem);
+  width: 1px;
+  height: 1.5rem;
+  background: var(--rule);
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--paper-2);
+}
+.portrait figcaption {
+  margin-top: 2.6rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.portrait-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.9rem;
+  margin-top: 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.portrait-links a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.portrait-links a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+/* Narrow screens: portrait beside its caption, joined by a horizontal bond */
+@media (max-width: 52rem) {
+  .hero-intro { grid-template-columns: minmax(0, 1fr); }
+  .portrait {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: 1.75rem;
+    align-items: center;
+    padding: 0.5rem 0 0 0.5rem;
+    margin-bottom: 2.5rem;
+    text-align: left;
+  }
+  .portrait-frame::after { left: calc(100% + 0.5rem); top: 50%; width: 1.25rem; height: 1px; }
+  .portrait figcaption { margin-top: 0; }
+  .portrait-links { justify-content: flex-start; }
+}
+
+/* Home: the matrix product state labels each bond under the pointer (or a tap) */
+.mps .bond-hit { pointer-events: all; }
+.mps .chi {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  fill: var(--accent);
+  opacity: 0;
+  transform: translateY(5px);
+  pointer-events: none;
+}
+.mps .chi-sub { font-style: normal; font-size: 10.5px; }
+.mps .is-default .bond,
+.mps .bond-g:hover .bond,
+.mps .bond-g.is-on .bond { stroke: var(--accent); }
+.mps .bond-g:hover .bond,
+.mps .bond-g.is-on .bond { opacity: 1; }
+.mps .bond-g:hover .chi,
+.mps .bond-g.is-on .chi { opacity: 1; transform: none; }
+.mps:has(.bond-g:hover) .is-default:not(:hover) .bond,
+.mps.has-active .is-default:not(.is-on) .bond { stroke: var(--ink); }
+.mps:has(.bond-g:hover) .chi-default,
+.mps.has-active .chi-default { fill-opacity: 0; }
+.mps .site.is-near circle,
+.mps .site.is-near line { stroke: var(--accent); }
+.fig-hint { color: var(--ink-3); }
+@media (hover: none) { .fig-hint--hover { display: none; } }
+@media (hover: hover) { .fig-hint--touch { display: none; } }
+
 /* Home: table of contents of papers */
 .toc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .toc li { border-bottom: 1px solid var(--rule); }
@@ -848,6 +947,14 @@ address { font-style: normal; line-height: 1.55; }
     opacity: 0;
     animation: fade-in 0.8s ease-out 1.5s forwards;
   }
+  /* A label fades in quickly and lingers on the way out, so a sweep leaves a short trail */
+  .mps .chi { transition: opacity 0.7s ease, transform 0.7s ease; }
+  .mps .bond-g:hover .chi,
+  .mps .bond-g.is-on .chi { transition-duration: 0.15s; }
+  .mps .bond,
+  .mps .site circle,
+  .mps .site line { transition: stroke 0.25s ease, opacity 0.25s ease; }
+  .mps .chi-default { transition: fill-opacity 0.3s ease; }
 }
 @keyframes draw-bond { to { stroke-dashoffset: 0; } }
 @keyframes fade-in { to { opacity: 1; } }

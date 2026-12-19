@@ -18,7 +18,7 @@ The site is plain static HTML and CSS. There is no framework and no build step: 
 | `assets/js/` | `main.js` (BibTeX copy button) and `math.js` (KaTeX rendering on pages with maths) |
 | `assets/fonts/` | Self-hosted Newsreader and IBM Plex Mono (SIL Open Font License) |
 | `assets/vendor/katex/` | Self-hosted KaTeX 0.16 (MIT licence), loaded only on pages with maths |
-| `assets/img/` | Favicon, Apple touch icon and the social-sharing card |
+| `assets/img/` | Favicon, Apple touch icon, the social-sharing card and the home-page portrait (`mehran-khosrojerdi-384/640`, JPEG and WebP) |
 | `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll` | GitHub Pages and search-engine files |
 
 ## Run locally
