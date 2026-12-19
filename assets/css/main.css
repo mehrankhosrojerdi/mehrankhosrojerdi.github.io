@@ -532,31 +532,28 @@ main { display: block; }
   .hero-fig svg { width: 230%; max-width: none; margin-left: -88%; }
 }
 
-/* Home: portrait in the margin column, drawn as a tensor node whose open leg leads to the caption */
-.hero-intro {
-  display: grid;
-  grid-template-columns: var(--margin-col) minmax(0, 1fr);
-  column-gap: var(--col-gap);
-  align-items: start;
+/* Home: a small circular portrait to the right of the name, inside a hairline ring */
+.hero-name {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  margin: 1.3rem 0 1.6rem;
 }
-.portrait { margin: 0; padding-top: 0.6rem; text-align: center; }
-.portrait-frame { position: relative; aspect-ratio: 1; }
-.portrait-frame::before {
+.hero .hero-name h1 { margin: 0; min-width: 0; }
+.portrait {
+  position: relative;
+  display: block;
+  flex: none;
+  width: clamp(4rem, 2.4rem + 4vw, 6rem);
+  aspect-ratio: 1;
+}
+.portrait::before {
   content: "";
   position: absolute;
-  inset: -0.5rem;
+  inset: -0.3rem;
   border: 1px solid var(--rule);
   border-radius: 50%;
   pointer-events: none;
-}
-.portrait-frame::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 0.5rem);
-  width: 1px;
-  height: 1.5rem;
-  background: var(--rule);
 }
 .portrait img {
   display: block;
@@ -565,41 +562,6 @@ main { display: block; }
   object-fit: cover;
   border-radius: 50%;
   background: var(--paper-2);
-}
-.portrait figcaption {
-  margin-top: 2.6rem;
-  font-size: 0.86rem;
-  line-height: 1.45;
-  color: var(--ink-2);
-}
-.portrait-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 0.9rem;
-  margin-top: 0.8rem;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.portrait-links a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--rule); }
-.portrait-links a:hover { color: var(--ink); border-bottom-color: var(--accent); }
-/* Narrow screens: portrait beside its caption, joined by a horizontal bond */
-@media (max-width: 52rem) {
-  .hero-intro { grid-template-columns: minmax(0, 1fr); }
-  .portrait {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    column-gap: 1.75rem;
-    align-items: center;
-    padding: 0.5rem 0 0 0.5rem;
-    margin-bottom: 2.5rem;
-    text-align: left;
-  }
-  .portrait-frame::after { left: calc(100% + 0.5rem); top: 50%; width: 1.25rem; height: 1px; }
-  .portrait figcaption { margin-top: 0; }
-  .portrait-links { justify-content: flex-start; }
 }
 
 /* Home: the matrix product state labels each bond under the pointer (or a tap) */
