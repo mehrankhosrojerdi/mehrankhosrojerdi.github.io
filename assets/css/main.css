@@ -532,27 +532,39 @@ main { display: block; }
   .hero-fig svg { width: 230%; max-width: none; margin-left: -88%; }
 }
 
-/* Home: a small circular portrait to the right of the name, inside a hairline ring */
+/* Home: byline — a small circular portrait, with the name and a one-line description to its right */
 .hero-name {
   display: flex;
   align-items: center;
-  gap: clamp(1.25rem, 3vw, 2.25rem);
-  margin: 1.3rem 0 1.6rem;
+  gap: clamp(1rem, 2.2vw, 1.6rem);
+  margin-bottom: 1.8rem;
 }
-.hero .hero-name h1 { margin: 0; min-width: 0; }
+.hero-id { min-width: 0; }
+.hero .hero-id h1 { margin: 0; }
+.hero-role {
+  margin: 0.75rem 0 0;
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
 .portrait {
   position: relative;
   display: block;
   flex: none;
-  width: clamp(4rem, 2.4rem + 4vw, 6rem);
+  width: 3rem;
   aspect-ratio: 1;
+  margin: 0.25rem;
 }
 .portrait::before {
   content: "";
   position: absolute;
-  inset: -0.3rem;
-  border: 1px solid var(--rule);
+  inset: -0.25rem;
+  border: 1px solid var(--rule-strong);
   border-radius: 50%;
+  opacity: 0.35;
   pointer-events: none;
 }
 .portrait img {
