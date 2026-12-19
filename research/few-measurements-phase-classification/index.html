@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classifying quantum phases with a few measurements · Mehran Khosrojerdi</title>
+<meta name="description" content="Suppose the phase of a quantum many-body system is known in part of its parameter space, for instance where tensor-network simulations are reliable.">
+<meta name="author" content="Mehran Khosrojerdi">
+<link rel="canonical" href="https://mehrankhosrojerdi.github.io/research/few-measurements-phase-classification/">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mehran Khosrojerdi">
+<meta property="og:title" content="Classifying quantum phases with a few measurements · Mehran Khosrojerdi">
+<meta property="og:description" content="Suppose the phase of a quantum many-body system is known in part of its parameter space, for instance where tensor-network simulations are reliable.">
+<meta property="og:url" content="https://mehrankhosrojerdi.github.io/research/few-measurements-phase-classification/">
+<meta property="og:image" content="https://mehrankhosrojerdi.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/Newsreader-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
+<script defer src="/assets/js/main.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Learning to Classify Quantum Phases of Matter with a Few Measurements", "name": "Learning to Classify Quantum Phases of Matter with a Few Measurements", "author": [{"@type": "Person", "name": "Mehran Khosrojerdi"}, {"@type": "Person", "name": "Jason L. Pereira"}, {"@type": "Person", "name": "Alessandro Cuccoli"}, {"@type": "Person", "name": "Leonardo Banchi"}], "datePublished": "2025-01-20", "abstract": "We study the identification of quantum phases of matter, at zero temperature, when only part of the phase diagram is known in advance. Following a supervised learning approach, we show how to use our previous knowledge to construct an observable capable of classifying the phase even in the unknown region. By using a combination of classical and quantum techniques, such as tensor networks, kernel methods, generalization bounds, quantum algorithms, and shadow estimators, we show that, in some cases, the certification of new ground states can be obtained with a polynomial number of measurements. An important application of our findings is the classification of the phases of matter obtained in quantum simulators, e.g., cold atom experiments, capable of efficiently preparing ground states of complex many-particle systems and applying simple measurements, e.g., single qubit measurements, but unable to perform a universal set of gates.", "url": "https://mehrankhosrojerdi.github.io/research/few-measurements-phase-classification/", "sameAs": "https://doi.org/10.1088/2058-9565/ada79b", "isPartOf": {"@type": "Periodical", "name": "Quantum Science and Technology"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+<div class="wrap">
+<a class="wordmark" href="/" aria-label="Mehran Khosrojerdi, home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="1.5" y1="10" x2="7.6" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="16.4" y1="10" x2="22.5" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="14.4" x2="12" y2="22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle class="glyph-node" cx="12" cy="10" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5" style="transition:fill .2s"/></svg><span>Mehran Khosrojerdi</span></a>
+<nav class="site-nav" aria-label="Main">
+<ul>
+<li><a href="/research/" aria-current="page">Research</a></li>
+<li><a href="/interests/">Interests</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/notebook/">Notebook</a></li>
+<li><a href="/cv/">CV</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<header class="page-head article-head">
+<div class="wrap">
+<p class="crumbs meta"><a href="/research/">Research</a><span aria-hidden="true">/</span><span>Paper 02 · 2025</span></p>
+<h1>Learning to Classify Quantum Phases of Matter with a Few Measurements</h1>
+<p class="authors"><span class="me">Mehran Khosrojerdi</span>, Jason L. Pereira, Alessandro Cuccoli and Leonardo Banchi</p>
+<p class="venue"><cite>Quantum Science and Technology</cite> <span class="vol">10</span>, 025006 (2025)</p>
+</div>
+</header>
+
+<div class="wrap">
+<div class="article-body">
+<div class="article-main">
+<section aria-label="Figure">
+<figure class="fig"><svg viewBox="0 0 240 160" role="img" aria-labelledby="fig-p02-t" xmlns="http://www.w3.org/2000/svg"><title id="fig-p02-t">Schematic phase diagram of the ANNNI chain with training points along a single line</title><line class="f-line f-thin" x1="36" y1="134" x2="228" y2="134"/><line class="f-line f-thin" x1="36" y1="134" x2="36" y2="16"/><line class="f-line f-thin" x1="36" y1="134" x2="36" y2="137"/><text class="f-mono" x="36" y="147" font-size="7" text-anchor="middle">0</text><line class="f-line f-thin" x1="131" y1="134" x2="131" y2="137"/><text class="f-mono" x="131" y="147" font-size="7" text-anchor="middle">0.5</text><line class="f-line f-thin" x1="226" y1="134" x2="226" y2="137"/><text class="f-mono" x="226" y="147" font-size="7" text-anchor="middle">1</text><line class="f-line f-thin" x1="33" y1="76" x2="36" y2="76"/><text class="f-mono" x="29" y="78.5" font-size="7" text-anchor="end">1</text><line class="f-line f-thin" x1="33" y1="18" x2="36" y2="18"/><text class="f-mono" x="29" y="20.5" font-size="7" text-anchor="end">2</text><text class="f-text" x="234" y="137" font-size="12">k</text><text class="f-text" x="36" y="10" font-size="12" text-anchor="middle">h</text><polygon class="f-tint" points="131,134 132.6,130.4 134.2,128.9 135.8,127.7 137.3,126.7 138.9,125.7 140.5,124.9 142.1,124 143.7,123.3 145.2,122.5 146.8,121.8 148.4,121.1 150,120.4 151.6,119.7 153.2,119 154.8,118.4 156.3,117.8 157.9,117.1 159.5,116.5 161.1,115.9 162.7,115.3 164.2,114.7 165.8,114.1 167.4,113.5 169,112.9 170.6,112.3 172.2,111.7 173.8,111.2 175.3,110.6 176.9,110 178.5,109.5 180.1,108.9 181.7,108.3 183.2,107.8 184.8,107.2 186.4,106.6 188,106.1 189.6,105.5 191.2,105 192.8,104.4 194.3,103.9 195.9,103.3 197.5,102.8 199.1,102.3 200.7,101.7 202.2,101.2 203.8,100.6 205.4,100.1 207,99.5 208.6,99 210.2,98.5 211.8,97.9 213.3,97.4 214.9,96.9 216.5,96.3 218.1,95.8 219.7,95.3 221.2,94.7 222.8,94.2 224.4,93.7 226,93.1 226,103.5 224.4,104.1 222.8,104.6 221.2,105.1 219.7,105.6 218.1,106.1 216.5,106.6 214.9,107.1 213.3,107.6 211.8,108.1 210.2,108.6 208.6,109.1 207,109.6 205.4,110.1 203.8,110.7 202.2,111.2 200.7,111.7 199.1,112.2 197.5,112.7 195.9,113.2 194.3,113.7 192.8,114.2 191.2,114.7 189.6,115.2 188,115.7 186.4,116.2 184.8,116.7 183.2,117.3 181.7,117.8 180.1,118.3 178.5,118.8 176.9,119.3 175.3,119.8 173.8,120.3 172.2,120.8 170.6,121.3 169,121.8 167.4,122.3 165.8,122.8 164.2,123.3 162.7,123.8 161.1,124.4 159.5,124.9 157.9,125.4 156.3,125.9 154.8,126.4 153.2,126.9 151.6,127.4 150,127.9 148.4,128.4 146.8,128.9 145.2,129.4 143.7,129.9 142.1,130.4 140.5,131 138.9,131.5 137.3,132 135.8,132.5 134.2,133 132.6,133.5 131,134" opacity="0.16"/><polyline class="f-line" points="36.2,76.1 37.8,76.8 39.4,77.6 40.9,78.3 42.5,79.1 44.1,79.8 45.7,80.6 47.3,81.4 48.8,82.2 50.4,83 52,83.8 53.6,84.6 55.2,85.4 56.7,86.3 58.3,87.1 59.9,88 61.5,88.8 63.1,89.7 64.6,90.6 66.2,91.5 67.8,92.4 69.4,93.3 71,94.3 72.5,95.2 74.1,96.2 75.7,97.1 77.3,98.1 78.9,99.1 80.4,100.1 82,101.1 83.6,102.1 85.2,103.2 86.8,104.2 88.3,105.2 89.9,106.3 91.5,107.4 93.1,108.4 94.7,109.5 96.2,110.6 97.8,111.7 99.4,112.8 101,113.9 102.6,114.9 104.1,116 105.7,117.1 107.3,118.2 108.9,119.3 110.5,120.4 112,121.5 113.6,122.6 115.2,123.7 116.8,124.8 118.4,125.8 119.9,126.9 121.5,128 123.1,129 124.7,130 126.3,131 127.8,132 129.4,133 131,134"/><polyline class="f-line" points="131,134 132.6,130.4 134.2,128.9 135.8,127.7 137.3,126.7 138.9,125.7 140.5,124.9 142.1,124 143.7,123.3 145.2,122.5 146.8,121.8 148.4,121.1 150,120.4 151.6,119.7 153.2,119 154.8,118.4 156.3,117.8 157.9,117.1 159.5,116.5 161.1,115.9 162.7,115.3 164.2,114.7 165.8,114.1 167.4,113.5 169,112.9 170.6,112.3 172.2,111.7 173.8,111.2 175.3,110.6 176.9,110 178.5,109.5 180.1,108.9 181.7,108.3 183.2,107.8 184.8,107.2 186.4,106.6 188,106.1 189.6,105.5 191.2,105 192.8,104.4 194.3,103.9 195.9,103.3 197.5,102.8 199.1,102.3 200.7,101.7 202.2,101.2 203.8,100.6 205.4,100.1 207,99.5 208.6,99 210.2,98.5 211.8,97.9 213.3,97.4 214.9,96.9 216.5,96.3 218.1,95.8 219.7,95.3 221.2,94.7 222.8,94.2 224.4,93.7 226,93.1"/><polyline class="f-line" points="131,134 132.6,133.5 134.2,133 135.8,132.5 137.3,132 138.9,131.5 140.5,131 142.1,130.4 143.7,129.9 145.2,129.4 146.8,128.9 148.4,128.4 150,127.9 151.6,127.4 153.2,126.9 154.8,126.4 156.3,125.9 157.9,125.4 159.5,124.9 161.1,124.4 162.7,123.8 164.2,123.3 165.8,122.8 167.4,122.3 169,121.8 170.6,121.3 172.2,120.8 173.8,120.3 175.3,119.8 176.9,119.3 178.5,118.8 180.1,118.3 181.7,117.8 183.2,117.3 184.8,116.7 186.4,116.2 188,115.7 189.6,115.2 191.2,114.7 192.8,114.2 194.3,113.7 195.9,113.2 197.5,112.7 199.1,112.2 200.7,111.7 202.2,111.2 203.8,110.7 205.4,110.1 207,109.6 208.6,109.1 210.2,108.6 211.8,108.1 213.3,107.6 214.9,107.1 216.5,106.6 218.1,106.1 219.7,105.6 221.2,105.1 222.8,104.6 224.4,104.1 226,103.5"/><text class="f-mono" x="68.3" y="101.5" font-size="7.5" text-anchor="middle">FM</text><text class="f-mono" x="140.5" y="49.9" font-size="7.5" text-anchor="middle">PM</text><text class="f-mono" x="207" y="131.1" font-size="7.5" text-anchor="middle">AP</text><path class="f-line f-acc" d="M42.9,116.9L48.1,122.1M42.9,122.1L48.1,116.9"/><path class="f-line f-acc" d="M61.9,116.9L67.1,122.1M61.9,122.1L67.1,116.9"/><path class="f-line f-acc" d="M80.9,116.9L86.1,122.1M80.9,122.1L86.1,116.9"/><path class="f-line f-acc" d="M99.9,116.9L105.1,122.1M99.9,122.1L105.1,116.9"/><path class="f-line f-acc" d="M118.9,116.9L124.1,122.1M118.9,122.1L124.1,116.9"/><path class="f-line f-acc" d="M137.9,116.9L143.1,122.1M137.9,122.1L143.1,116.9"/><path class="f-line f-acc" d="M156.9,116.9L162.1,122.1M156.9,122.1L162.1,116.9"/><path class="f-line f-acc" d="M175.9,116.9L181.1,122.1M175.9,122.1L181.1,116.9"/><path class="f-line f-acc" d="M194.9,116.9L200.1,122.1M194.9,122.1L200.1,116.9"/><path class="f-line f-acc" d="M213.9,116.9L219.1,122.1M213.9,122.1L219.1,116.9"/></svg><figcaption><span class="fig-no">Fig. 02</span>Phase diagram of the ANNNI chain (schematic). The classifier is trained only on ground states along one line (×) and predicts the phase elsewhere: ferromagnetic (FM), paramagnetic (PM), antiphase (AP) and floating (shaded).</figcaption></figure>
+</section>
+<section aria-labelledby="h-brief">
+<h2 id="h-brief">In brief</h2>
+<p class="in-brief">Suppose the phase of a quantum many-body system is known in part of its parameter space, for instance where tensor-network simulations are reliable. Can that knowledge be turned into a measurement that identifies the phase elsewhere? We train a support vector machine on ground states computed as matrix product states, using the fidelity between states as a quantum kernel. The trained classifier can be rewritten as a single observable, a weighted combination of the training states, whose expectation value decides the phase of a new ground state. Combining generalisation bounds with a known certification strategy, we show that in some cases this requires only single-qubit measurements, polynomially many in the system size, so that classical training can be paired with testing on quantum simulators, such as cold-atom experiments, that prepare ground states but cannot run a universal set of gates. On the ANNNI chain and a one-dimensional spin model with a symmetry-protected topological phase, the classifier both interpolates and extrapolates beyond its training region.</p>
+</section>
+<section aria-labelledby="h-abs">
+<h2 id="h-abs">Abstract</h2>
+<div class="abstract"><p>We study the identification of quantum phases of matter, at zero temperature, when only part of the phase diagram is known in advance. Following a supervised learning approach, we show how to use our previous knowledge to construct an observable capable of classifying the phase even in the unknown region. By using a combination of classical and quantum techniques, such as tensor networks, kernel methods, generalization bounds, quantum algorithms, and shadow estimators, we show that, in some cases, the certification of new ground states can be obtained with a polynomial number of measurements. An important application of our findings is the classification of the phases of matter obtained in quantum simulators, e.g., cold atom experiments, capable of efficiently preparing ground states of complex many-particle systems and applying simple measurements, e.g., single qubit measurements, but unable to perform a universal set of gates.</p></div>
+<p class="source-note">Abstract of the preprint, <a href="https://arxiv.org/abs/2409.05188">arXiv:2409.05188</a>; the journal version may differ in wording.</p>
+</section>
+<section aria-labelledby="h-glance">
+<h2 id="h-glance">At a glance</h2>
+<dl class="glance"><dt>Question</dt><dd>How can partial knowledge of a phase diagram be turned into a measurement that classifies new, unseen ground states?</dd><dt>Approach</dt><dd>Support vector machine with a fidelity kernel on matrix-product-state ground states; the decision function becomes a measurable observable; generalisation bounds and certification with single-qubit measurements.</dd><dt>Systems</dt><dd>ANNNI chain (50 spins, DMRG with bond dimension 20); a one-dimensional spin model with a symmetry-protected topological phase.</dd><dt>Result</dt><dd>Accurate interpolation and extrapolation of the phase diagram from limited training data; in some cases a polynomial number of measurements suffices.</dd><dt>Collaboration</dt><dd>University of Florence and INFN.</dd></dl>
+</section>
+<section aria-labelledby="h-eq">
+<h2 id="h-eq">Key relation</h2>
+<div class="equation">\[y = \operatorname{sign}\!\left(\langle\psi(x)|\,\Lambda\,|\psi(x)\rangle + b\right), \qquad \Lambda = \sum_n y_n \alpha_n\, \rho(x_n)\]</div>
+<p>The trained support vector machine is an observable \(\Lambda\), a weighted sum of training states \(\rho(x_n)\). Measuring it on a new ground state \(|\psi(x)\rangle\) gives the predicted phase.</p>
+</section>
+<section aria-labelledby="h-cite">
+<h2 id="h-cite">Cite</h2>
+<div class="bibtex"><button class="button copy" type="button" hidden>Copy BibTeX</button><pre>@article{khosrojerdi2025learning,
+  title   = {Learning to classify quantum phases of matter with a few measurements},
+  author  = {Khosrojerdi, Mehran and Pereira, Jason L. and Cuccoli, Alessandro and Banchi, Leonardo},
+  journal = {Quantum Science and Technology},
+  volume  = {10},
+  number  = {2},
+  pages   = {025006},
+  year    = {2025},
+  doi     = {10.1088/2058-9565/ada79b}
+}</pre></div>
+</section>
+<section aria-labelledby="h-rel">
+<h2 id="h-rel">Related on this site</h2>
+<ul class="related"><li><span class="meta">04 · 2026</span><a href="/research/unsupervised-quantum-phases/">Unsupervised Learning to Recognize Quantum Phases of Matter</a><br><span class="muted" style="font-size:.92rem">The same fidelity kernel, used without labels.</span></li><li><span class="meta">05 · 2026</span><a href="/research/topological-phases-limited-subsystems/">Learning Topological Quantum Phases from Limited Subsystems</a><br><span class="muted" style="font-size:.92rem">Kernels restricted to a small subsystem.</span></li></ul>
+</section>
+</div>
+<aside class="aside-box" aria-label="Read and access">
+<div>
+<h2>Read</h2>
+<ul class="aside-links"><li class="primary"><a href="https://doi.org/10.1088/2058-9565/ada79b"><span>Read the article</span><span class="muted">Open access<span class="arrow" aria-hidden="true">↗</span></span></a></li><li><a href="https://arxiv.org/abs/2409.05188"><span>arXiv</span><span class="muted">2409.05188<span class="arrow" aria-hidden="true">↗</span></span></a></li><li><a href="https://arxiv.org/pdf/2409.05188"><span>Preprint PDF</span><span class="muted">arXiv<span class="arrow" aria-hidden="true">↗</span></span></a></li></ul>
+<p class="aside-note">DOI <a href="https://doi.org/10.1088/2058-9565/ada79b">10.1088/2058-9565/ada79b</a></p>
+</div>
+<div>
+<h2>Status</h2>
+<p class="meta" style="color:var(--ink-2)">Journal article · open access<br>2025</p>
+</div>
+</aside>
+</div>
+<nav class="pager" aria-label="Other papers"><a class="prev" href="/research/entanglement-superconductor-impurities/"><span class="meta">← Earlier · 01</span><span>Entanglement and impurities in a superconductor</span></a><a class="next" href="/research/quantum-image-representations/"><span class="meta">Later · 03 →</span><span>Quantum image representations for classification</span></a></nav>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<h2>Mehran Khosrojerdi</h2>
+<p>Postdoctoral researcher<br>Faculty of Computer and Information Science<br>University of Ljubljana</p>
+<p><a href="mailto:mehran.khosrojerdi@fri.uni-lj.si">mehran.khosrojerdi@fri.uni-lj.si</a></p>
+</div>
+<div>
+<h2>Site</h2>
+<ul>
+<li><a href="/research/">Research &amp; publications</a></li>
+<li><a href="/interests/">Research interests</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/notebook/">Notebook</a></li>
+<li><a href="/cv/">Curriculum vitae</a></li>
+</ul>
+</div>
+<div>
+<h2>Elsewhere</h2>
+<ul>
+<li><a href="https://github.com/mehrankhosrojerdi">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/mehran-khosrojerdi-a2809212b">LinkedIn</a></li>
+<li><a href="/files/Mehran_Khosrojerdi_CV.pdf">CV (PDF)</a></li>
+</ul>
+<p class="colophon">Set in Newsreader and IBM Plex Mono. Updated December 2026.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

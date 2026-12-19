@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topological phases from limited subsystems · Mehran Khosrojerdi</title>
+<meta name="description" content="Symmetry-protected topological phases have no local order parameter: identifying them normally means measuring a non-local string order parameter, which requires access to the whole system, something experiments rarely offer.">
+<meta name="author" content="Mehran Khosrojerdi">
+<link rel="canonical" href="https://mehrankhosrojerdi.github.io/research/topological-phases-limited-subsystems/">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mehran Khosrojerdi">
+<meta property="og:title" content="Topological phases from limited subsystems · Mehran Khosrojerdi">
+<meta property="og:description" content="Symmetry-protected topological phases have no local order parameter: identifying them normally means measuring a non-local string order parameter, which requires access to the whole system, something experiments rarely offer.">
+<meta property="og:url" content="https://mehrankhosrojerdi.github.io/research/topological-phases-limited-subsystems/">
+<meta property="og:image" content="https://mehrankhosrojerdi.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/Newsreader-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
+<script defer src="/assets/js/main.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Learning Topological Quantum Phases from Limited Subsystems", "name": "Learning Topological Quantum Phases from Limited Subsystems", "author": [{"@type": "Person", "name": "Mehran Khosrojerdi"}, {"@type": "Person", "name": "Sougato Bose"}, {"@type": "Person", "name": "Alessandro Cuccoli"}, {"@type": "Person", "name": "Paola Verrucchi"}, {"@type": "Person", "name": "Abolfazl Bayat"}, {"@type": "Person", "name": "Leonardo Banchi"}], "datePublished": "2026-07-12", "abstract": "Characterizing quantum topological phases requires measuring non-local string order parameters, demanding access to the full system, which is often experimentally unfeasible. In this work, we introduce a data-efficient supervised learning framework that circumvents this limitation by recognizing quantum phases from small subsystems. Our protocol utilizes a quantum kernel constructed from the reduced density matrices of these subsystems, which can be efficiently estimated experimentally. We benchmark our framework with the classification of the phase diagrams of two spin models on one-dimensional lattices, namely the generalized cluster-Ising spin-1/2 chain and the anisotropic Haldane spin-1 chain. Remarkably, our approach achieves high accuracy in phase classification when operations are limited to as few as one to four sites, and it also generalizes to longer chains even when trained on moderate system sizes. These findings demonstrate that local reduced density matrices preserve vital signatures of global topological phases, offering a practical route to characterize rich phase diagrams of quantum many-body systems.", "url": "https://mehrankhosrojerdi.github.io/research/topological-phases-limited-subsystems/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+<div class="wrap">
+<a class="wordmark" href="/" aria-label="Mehran Khosrojerdi, home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="1.5" y1="10" x2="7.6" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="16.4" y1="10" x2="22.5" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="14.4" x2="12" y2="22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle class="glyph-node" cx="12" cy="10" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5" style="transition:fill .2s"/></svg><span>Mehran Khosrojerdi</span></a>
+<nav class="site-nav" aria-label="Main">
+<ul>
+<li><a href="/research/" aria-current="page">Research</a></li>
+<li><a href="/interests/">Interests</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/notebook/">Notebook</a></li>
+<li><a href="/cv/">CV</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<header class="page-head article-head">
+<div class="wrap">
+<p class="crumbs meta"><a href="/research/">Research</a><span aria-hidden="true">/</span><span>Paper 05 · 2026</span></p>
+<h1>Learning Topological Quantum Phases from Limited Subsystems</h1>
+<p class="authors"><span class="me">Mehran Khosrojerdi</span>, Sougato Bose, Alessandro Cuccoli, Paola Verrucchi, Abolfazl Bayat and Leonardo Banchi</p>
+<p class="venue">Preprint, <a href="https://arxiv.org/abs/2607.10656">arXiv:2607.10656</a> [quant-ph] (2026)</p>
+</div>
+</header>
+
+<div class="wrap">
+<div class="article-body">
+<div class="article-main">
+<section aria-label="Figure">
+<figure class="fig"><svg viewBox="0 0 240 160" role="img" aria-labelledby="fig-p05-t" xmlns="http://www.w3.org/2000/svg"><title id="fig-p05-t">A chain of tensors in which only a central block A of four sites is accessible</title><rect x="76.4" y="50" width="87.4" height="60" rx="3" class="f-accfill" opacity="0.06"/><rect x="76.4" y="50" width="87.4" height="60" rx="3" class="f-line f-acc f-thin"/><line class="f-line f-muted" x1="28" y1="70" x2="37.8" y2="70"/><line class="f-line f-muted" x1="49.8" y1="70" x2="59.6" y2="70"/><line class="f-line f-muted" x1="71.6" y1="70" x2="81.4" y2="70"/><line class="f-line" x1="93.4" y1="70" x2="103.2" y2="70"/><line class="f-line" x1="115.2" y1="70" x2="125" y2="70"/><line class="f-line" x1="137" y1="70" x2="146.8" y2="70"/><line class="f-line f-muted" x1="158.8" y1="70" x2="168.6" y2="70"/><line class="f-line f-muted" x1="180.6" y1="70" x2="190.4" y2="70"/><line class="f-line f-muted" x1="202.4" y1="70" x2="212.2" y2="70"/><line class="f-line f-muted" x1="22" y1="76" x2="22" y2="98"/><circle class="f-node f-muted" cx="22" cy="70" r="6"/><line class="f-line f-muted" x1="43.8" y1="76" x2="43.8" y2="98"/><circle class="f-node f-muted" cx="43.8" cy="70" r="6"/><line class="f-line f-muted" x1="65.6" y1="76" x2="65.6" y2="98"/><circle class="f-node f-muted" cx="65.6" cy="70" r="6"/><line class="f-line" x1="87.4" y1="76" x2="87.4" y2="98"/><circle class="f-node" cx="87.4" cy="70" r="6"/><line class="f-line" x1="109.2" y1="76" x2="109.2" y2="98"/><circle class="f-node" cx="109.2" cy="70" r="6"/><line class="f-line" x1="131" y1="76" x2="131" y2="98"/><circle class="f-node" cx="131" cy="70" r="6"/><line class="f-line" x1="152.8" y1="76" x2="152.8" y2="98"/><circle class="f-node" cx="152.8" cy="70" r="6"/><line class="f-line f-muted" x1="174.6" y1="76" x2="174.6" y2="98"/><circle class="f-node f-muted" cx="174.6" cy="70" r="6"/><line class="f-line f-muted" x1="196.4" y1="76" x2="196.4" y2="98"/><circle class="f-node f-muted" cx="196.4" cy="70" r="6"/><line class="f-line f-muted" x1="218.2" y1="76" x2="218.2" y2="98"/><circle class="f-node f-muted" cx="218.2" cy="70" r="6"/><text class="f-text" x="120.1" y="42" font-size="13" text-anchor="middle" style="fill:var(--accent)">A</text><text class="f-text" x="43.8" y="42" font-size="13" text-anchor="middle" style="fill:var(--ink-3)">B<tspan font-size="9" dy="3">l</tspan></text><text class="f-text" x="196.4" y="42" font-size="13" text-anchor="middle" style="fill:var(--ink-3)">B<tspan font-size="9" dy="3">r</tspan></text><text class="f-text" x="120.1" y="132" font-size="13" text-anchor="middle" style="fill:var(--accent)">ρ<tspan font-size="9" dy="3">A</tspan></text></svg><figcaption><span class="fig-no">Fig. 05</span>A chain represented as a matrix product state (schematic). Only the block <i>A</i> of a few sites is accessible; the classifier works with its reduced density matrix, never with the whole chain.</figcaption></figure>
+</section>
+<section aria-labelledby="h-brief">
+<h2 id="h-brief">In brief</h2>
+<p class="in-brief">Symmetry-protected topological phases have no local order parameter: identifying them normally means measuring a non-local string order parameter, which requires access to the whole system, something experiments rarely offer. We ask whether recognising such a phase really needs global access. Our method builds a quantum kernel from the reduced density matrices of a small block of sites, quantities that can be estimated experimentally, and uses it to train a support vector machine on ground states represented as matrix product states. On the generalised cluster–Ising spin-½ chain and the anisotropic spin-1 Haldane chain, the classifier reaches high accuracy with access to as few as one to four sites, topological phases included, and models trained on chains of moderate length carry over to longer ones. What matters is the size of the accessible block, not of the whole chain: local reduced density matrices retain enough of the global topological structure for phase recognition.</p>
+</section>
+<section aria-labelledby="h-abs">
+<h2 id="h-abs">Abstract</h2>
+<div class="abstract"><p>Characterizing quantum topological phases requires measuring non-local string order parameters, demanding access to the full system, which is often experimentally unfeasible. In this work, we introduce a data-efficient supervised learning framework that circumvents this limitation by recognizing quantum phases from small subsystems. Our protocol utilizes a quantum kernel constructed from the reduced density matrices of these subsystems, which can be efficiently estimated experimentally. We benchmark our framework with the classification of the phase diagrams of two spin models on one-dimensional lattices, namely the generalized cluster-Ising spin-1/2 chain and the anisotropic Haldane spin-1 chain. Remarkably, our approach achieves high accuracy in phase classification when operations are limited to as few as one to four sites, and it also generalizes to longer chains even when trained on moderate system sizes. These findings demonstrate that local reduced density matrices preserve vital signatures of global topological phases, offering a practical route to characterize rich phase diagrams of quantum many-body systems.</p></div>
+<p class="source-note">Abstract as posted on <a href="https://arxiv.org/abs/2607.10656">arXiv:2607.10656</a>.</p>
+</section>
+<section aria-labelledby="h-glance">
+<h2 id="h-glance">At a glance</h2>
+<dl class="glance"><dt>Question</dt><dd>Is access to the whole system necessary to identify a topological phase, or is a small subsystem enough?</dd><dt>Approach</dt><dd>A quantum kernel built from reduced density matrices of an accessible block, used in a support vector machine; ground states computed as matrix product states.</dd><dt>Systems</dt><dd>Generalised cluster–Ising spin-½ chain; anisotropic spin-1 Haldane chain.</dd><dt>Result</dt><dd>High classification accuracy from one to four accessible sites, including symmetry-protected topological phases; generalisation to longer chains.</dd><dt>Collaboration</dt><dd>University of Florence and INFN, University College London, University of Electronic Science and Technology of China.</dd></dl>
+</section>
+<section aria-labelledby="h-eq">
+<h2 id="h-eq">Key relation</h2>
+<div class="equation">\[K(x_n, x_m) = \operatorname{Tr}\!\left[\rho_A(x_n)\, \rho_A(x_m)\right]\]</div>
+<p>The kernel compares two ground states only through the reduced density matrices \(\rho_A\) of the accessible block \(A\), which can be estimated experimentally.</p>
+</section>
+<section aria-labelledby="h-cite">
+<h2 id="h-cite">Cite</h2>
+<div class="bibtex"><button class="button copy" type="button" hidden>Copy BibTeX</button><pre>@misc{khosrojerdi2026topological,
+  title         = {Learning Topological Quantum Phases from Limited Subsystems},
+  author        = {Khosrojerdi, Mehran and Bose, Sougato and Cuccoli, Alessandro and
+                   Verrucchi, Paola and Bayat, Abolfazl and Banchi, Leonardo},
+  year          = {2026},
+  eprint        = {2607.10656},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2607.10656}
+}</pre></div>
+</section>
+<section aria-labelledby="h-rel">
+<h2 id="h-rel">Related on this site</h2>
+<ul class="related"><li><span class="meta">02 · 2025</span><a href="/research/few-measurements-phase-classification/">Learning to Classify Quantum Phases of Matter with a Few Measurements</a><br><span class="muted" style="font-size:.92rem">The supervised quantum-kernel approach this paper builds on.</span></li><li><span class="meta">04 · 2026</span><a href="/research/unsupervised-quantum-phases/">Unsupervised Learning to Recognize Quantum Phases of Matter</a><br><span class="muted" style="font-size:.92rem">The same question without labelled training data.</span></li></ul>
+</section>
+</div>
+<aside class="aside-box" aria-label="Read and access">
+<div>
+<h2>Read</h2>
+<ul class="aside-links"><li class="primary"><a href="https://arxiv.org/pdf/2607.10656"><span>Read on arXiv</span><span class="muted">PDF<span class="arrow" aria-hidden="true">↗</span></span></a></li><li><a href="https://arxiv.org/abs/2607.10656"><span>arXiv</span><span class="muted">2607.10656<span class="arrow" aria-hidden="true">↗</span></span></a></li><li><a href="https://github.com/mehrankhosrojerdi/Learning_Topological_Quantum_Phases_from_Limited_Subsystems"><span>Code</span><span class="muted">GitHub<span class="arrow" aria-hidden="true">↗</span></span></a></li></ul>
+
+</div>
+<div>
+<h2>Status</h2>
+<p class="meta" style="color:var(--ink-2)">Preprint<br>2026</p>
+</div>
+</aside>
+</div>
+<nav class="pager" aria-label="Other papers"><a class="prev" href="/research/unsupervised-quantum-phases/"><span class="meta">← Earlier · 04</span><span>Unsupervised recognition of quantum phases</span></a></nav>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<h2>Mehran Khosrojerdi</h2>
+<p>Postdoctoral researcher<br>Faculty of Computer and Information Science<br>University of Ljubljana</p>
+<p><a href="mailto:mehran.khosrojerdi@fri.uni-lj.si">mehran.khosrojerdi@fri.uni-lj.si</a></p>
+</div>
+<div>
+<h2>Site</h2>
+<ul>
+<li><a href="/research/">Research &amp; publications</a></li>
+<li><a href="/interests/">Research interests</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/notebook/">Notebook</a></li>
+<li><a href="/cv/">Curriculum vitae</a></li>
+</ul>
+</div>
+<div>
+<h2>Elsewhere</h2>
+<ul>
+<li><a href="https://github.com/mehrankhosrojerdi">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/mehran-khosrojerdi-a2809212b">LinkedIn</a></li>
+<li><a href="/files/Mehran_Khosrojerdi_CV.pdf">CV (PDF)</a></li>
+</ul>
+<p class="colophon">Set in Newsreader and IBM Plex Mono. Updated December 2026.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

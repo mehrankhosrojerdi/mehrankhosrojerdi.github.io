@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superdense coding · Mehran Khosrojerdi</title>
+<meta name="description" content="A short note on superdense coding: how one qubit and a shared entangled pair carry two classical bits, with the encoding and decoding table.">
+<meta name="author" content="Mehran Khosrojerdi">
+<link rel="canonical" href="https://mehrankhosrojerdi.github.io/notebook/superdense-coding/">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mehran Khosrojerdi">
+<meta property="og:title" content="Superdense coding · Mehran Khosrojerdi">
+<meta property="og:description" content="A short note on superdense coding: how one qubit and a shared entangled pair carry two classical bits, with the encoding and decoding table.">
+<meta property="og:url" content="https://mehrankhosrojerdi.github.io/notebook/superdense-coding/">
+<meta property="og:image" content="https://mehrankhosrojerdi.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/Newsreader-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
+<script defer src="/assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+<div class="wrap">
+<a class="wordmark" href="/" aria-label="Mehran Khosrojerdi, home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="1.5" y1="10" x2="7.6" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="16.4" y1="10" x2="22.5" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="14.4" x2="12" y2="22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle class="glyph-node" cx="12" cy="10" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5" style="transition:fill .2s"/></svg><span>Mehran Khosrojerdi</span></a>
+<nav class="site-nav" aria-label="Main">
+<ul>
+<li><a href="/research/">Research</a></li>
+<li><a href="/interests/">Interests</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/notebook/" aria-current="page">Notebook</a></li>
+<li><a href="/cv/">CV</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<header class="page-head">
+<div class="wrap">
+<p class="crumbs meta"><a href="/notebook/">Notebook</a><span aria-hidden="true">/</span><span>Note · November 2023</span></p>
+<h1>Superdense coding</h1>
+<p class="lead">How a single qubit, sent through a quantum channel, can carry two classical bits — provided sender and receiver already share an entangled pair.</p>
+</div>
+</header>
+
+<div class="wrap grid">
+<h2 class="label"><span class="no">§</span>Note</h2>
+<article class="note-body">
+<p>Superdense coding is a quantum communication protocol in which Alice transmits two classical bits, \(b_0 b_1\), to Bob by sending him only one qubit. The trick is that the qubit is one half of an entangled pair the two of them share in advance.</p>
+
+<h2><span class="no">0</span>The procedure</h2>
+<ol>
+<li>Alice and Bob share an EPR pair.</li>
+<li>Alice wants to send Bob two classical bits.</li>
+<li>She encodes the two bits by acting on her qubit alone.</li>
+<li>She sends her qubit to Bob through a quantum channel — the only qubit that travels.</li>
+<li>Bob, now holding both qubits, decodes them and reads off the two bits.</li>
+</ol>
+
+<h2><span class="no">1</span>The shared entangled pair</h2>
+<p>The protocol starts from the Bell state</p>
+\[ |\Phi^+\rangle = \frac{1}{\sqrt{2}}\bigl(|00\rangle + |11\rangle\bigr), \]
+<p>where the first qubit belongs to Alice and the second to Bob.</p>
+
+<h2><span class="no">2</span>Alice encodes</h2>
+<p>Alice acts only on her own qubit. If \(b_0 = 1\) she applies the phase flip \(Z\); then, if \(b_1 = 1\), she applies the bit flip \(X\). Otherwise she does nothing. Each of the four choices maps \(|\Phi^+\rangle\) onto a different Bell state, so the four messages become four mutually orthogonal two-qubit states — perfectly distinguishable, but only by someone holding both qubits.</p>
+
+<h2><span class="no">3</span>Alice sends her qubit</h2>
+<p>Alice sends her qubit to Bob through the quantum channel. Anyone intercepting it alone learns nothing: the reduced state of either qubit of a Bell pair is maximally mixed.</p>
+
+<h2><span class="no">4</span>Bob decodes</h2>
+<p>Bob applies a controlled-NOT, with Alice’s qubit as control and his own as target, followed by a Hadamard gate on Alice’s qubit:</p>
+\[ U_{\text{dec}} = (H \otimes I)\,\mathrm{CNOT}. \]
+<p>This rotates the Bell basis onto the computational basis, and measuring both qubits yields \(b_0 b_1\).</p>
+
+<h2><span class="no">5</span>Summary</h2>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th scope="col">Bits \(b_0 b_1\)</th><th scope="col">State after Alice’s encoding</th><th scope="col">State after Bob’s decoding</th></tr></thead>
+<tbody>
+<tr><td>\(00\)</td><td>\(\tfrac{1}{\sqrt{2}}\bigl(|00\rangle + |11\rangle\bigr)\)</td><td>\(|00\rangle\)</td></tr>
+<tr><td>\(01\)</td><td>\(\tfrac{1}{\sqrt{2}}\bigl(|10\rangle + |01\rangle\bigr)\)</td><td>\(|01\rangle\)</td></tr>
+<tr><td>\(10\)</td><td>\(\tfrac{1}{\sqrt{2}}\bigl(|00\rangle - |11\rangle\bigr)\)</td><td>\(|10\rangle\)</td></tr>
+<tr><td>\(11\)</td><td>\(\tfrac{1}{\sqrt{2}}\bigl(|10\rangle - |01\rangle\bigr)\)</td><td>\(-|11\rangle\)</td></tr>
+</tbody>
+</table>
+</div>
+<p>The overall sign in the last row is a global phase and does not affect the measurement: in every case Bob reads exactly the two bits Alice intended.</p>
+
+<h2><span class="no">6</span>Reference</h2>
+<ol class="refs">
+<li>C. H. Bennett and S. J. Wiesner, “Communication via one- and two-particle operators on Einstein–Podolsky–Rosen states”, <i>Physical Review Letters</i> <b>69</b>, 2881 (1992). <a href="https://doi.org/10.1103/PhysRevLett.69.2881">doi:10.1103/PhysRevLett.69.2881</a></li>
+</ol>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<h2>Mehran Khosrojerdi</h2>
+<p>Postdoctoral researcher<br>Faculty of Computer and Information Science<br>University of Ljubljana</p>
+<p><a href="mailto:mehran.khosrojerdi@fri.uni-lj.si">mehran.khosrojerdi@fri.uni-lj.si</a></p>
+</div>
+<div>
+<h2>Site</h2>
+<ul>
+<li><a href="/research/">Research &amp; publications</a></li>
+<li><a href="/interests/">Research interests</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/notebook/">Notebook</a></li>
+<li><a href="/cv/">Curriculum vitae</a></li>
+</ul>
+</div>
+<div>
+<h2>Elsewhere</h2>
+<ul>
+<li><a href="https://github.com/mehrankhosrojerdi">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/mehran-khosrojerdi-a2809212b">LinkedIn</a></li>
+<li><a href="/files/Mehran_Khosrojerdi_CV.pdf">CV (PDF)</a></li>
+</ul>
+<p class="colophon">Set in Newsreader and IBM Plex Mono. Updated December 2026.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum image representations for classification · Mehran Khosrojerdi</title>
+<meta name="description" content="An image of N pixels occupies N numbers in classical memory but can be encoded in the state of only O(log N) qubits.">
+<meta name="author" content="Mehran Khosrojerdi">
+<link rel="canonical" href="https://mehrankhosrojerdi.github.io/research/quantum-image-representations/">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mehran Khosrojerdi">
+<meta property="og:title" content="Quantum image representations for classification · Mehran Khosrojerdi">
+<meta property="og:description" content="An image of N pixels occupies N numbers in classical memory but can be encoded in the state of only O(log N) qubits.">
+<meta property="og:url" content="https://mehrankhosrojerdi.github.io/research/quantum-image-representations/">
+<meta property="og:image" content="https://mehrankhosrojerdi.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/Newsreader-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/math.js"></script>
+<script defer src="/assets/js/main.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Analysis of Quantum Image Representations for Supervised Classification", "name": "Analysis of Quantum Image Representations for Supervised Classification", "author": [{"@type": "Person", "name": "Marco Parigi"}, {"@type": "Person", "name": "Mehran Khosrojerdi"}, {"@type": "Person", "name": "Filippo Caruso"}, {"@type": "Person", "name": "Leonardo Banchi"}], "datePublished": "2026-01-08", "abstract": "In the era of big data and artificial intelligence, the increasing volume of data and the demand to solve more and more complex computational challenges are two driving forces for improving the efficiency of data storage, processing and analysis. Quantum image processing (QIP) is an interdisciplinary field between quantum information science and image processing, which has the potential to alleviate some of these challenges by leveraging the power of quantum computing. In this work, we compare and examine the compression properties of four different Quantum Image Representations (QImRs): namely, Tensor Network Representation (TNR), Flexible Representation of Quantum Image (FRQI), Novel Enhanced Quantum Representation NEQR, and Quantum Probability Image Encoding (QPIE). Our simulations show that FRQI and QPIE perform a higher compression of image information than TNR and NEQR. Furthermore, we investigate the trade-off between accuracy and memory in binary classification problems, evaluating the performance of quantum kernels based on QImRs compared to the classical linear kernel. Our results indicate that quantum kernels provide comparable classification average accuracy but require exponentially fewer resources for image storage.", "url": "https://mehrankhosrojerdi.github.io/research/quantum-image-representations/", "sameAs": "https://doi.org/10.1116/5.0296376", "isPartOf": {"@type": "Periodical", "name": "AVS Quantum Science"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+<div class="wrap">
+<a class="wordmark" href="/" aria-label="Mehran Khosrojerdi, home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="1.5" y1="10" x2="7.6" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="16.4" y1="10" x2="22.5" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="12" y1="14.4" x2="12" y2="22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle class="glyph-node" cx="12" cy="10" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5" style="transition:fill .2s"/></svg><span>Mehran Khosrojerdi</span></a>
+<nav class="site-nav" aria-label="Main">
+<ul>
+<li><a href="/research/" aria-current="page">Research</a></li>
+<li><a href="/interests/">Interests</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/notebook/">Notebook</a></li>
+<li><a href="/cv/">CV</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<header class="page-head article-head">
+<div class="wrap">
+<p class="crumbs meta"><a href="/research/">Research</a><span aria-hidden="true">/</span><span>Paper 03 · 2026</span></p>
+<h1>Analysis of Quantum Image Representations for Supervised Classification</h1>
+<p class="authors">Marco Parigi, <span class="me">Mehran Khosrojerdi</span>, Filippo Caruso and Leonardo Banchi</p>
+<p class="venue"><cite>AVS Quantum Science</cite> <span class="vol">8</span>, 013801 (2026)</p>
+</div>
+</header>
+
+<div class="wrap">
+<div class="article-body">
+<div class="article-main">
+<section aria-label="Figure">
+<figure class="fig"><svg viewBox="0 0 240 160" role="img" aria-labelledby="fig-p03-t" xmlns="http://www.w3.org/2000/svg"><title id="fig-p03-t">A small greyscale image encoded into a register of position qubits and one colour qubit</title><rect class="f-tint" x="14" y="47" width="11" height="11" opacity="0.79" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="25" y="47" width="11" height="11" opacity="0.67" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="36" y="47" width="11" height="11" opacity="0.16" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="47" y="47" width="11" height="11" opacity="0.16" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="58" y="47" width="11" height="11" opacity="0.67" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="69" y="47" width="11" height="11" opacity="0.79" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="14" y="58" width="11" height="11" opacity="0.83" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="25" y="58" width="11" height="11" opacity="0.88" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="36" y="58" width="11" height="11" opacity="0.75" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="47" y="58" width="11" height="11" opacity="0.75" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="58" y="58" width="11" height="11" opacity="0.88" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="69" y="58" width="11" height="11" opacity="0.83" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="14" y="69" width="11" height="11" opacity="0.28" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="25" y="69" width="11" height="11" opacity="0.83" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="36" y="69" width="11" height="11" opacity="0.88" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="47" y="69" width="11" height="11" opacity="0.88" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="58" y="69" width="11" height="11" opacity="0.83" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="69" y="69" width="11" height="11" opacity="0.28" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="14" y="80" width="11" height="11" opacity="0.07" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="25" y="80" width="11" height="11" opacity="0.79" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="36" y="80" width="11" height="11" opacity="0.83" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="47" y="80" width="11" height="11" opacity="0.83" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="58" y="80" width="11" height="11" opacity="0.79" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="69" y="80" width="11" height="11" opacity="0.07" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="14" y="91" width="11" height="11" opacity="0.07" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="25" y="91" width="11" height="11" opacity="0.75" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="36" y="91" width="11" height="11" opacity="0.83" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="47" y="91" width="11" height="11" opacity="0.83" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="58" y="91" width="11" height="11" opacity="0.75" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="69" y="91" width="11" height="11" opacity="0.07" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="14" y="102" width="11" height="11" opacity="0.07" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="25" y="102" width="11" height="11" opacity="0.67" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="36" y="102" width="11" height="11" opacity="0.75" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="47" y="102" width="11" height="11" opacity="0.75" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="58" y="102" width="11" height="11" opacity="0.67" style="stroke:var(--paper);stroke-width:1"/><rect class="f-tint" x="69" y="102" width="11" height="11" opacity="0.07" style="stroke:var(--paper);stroke-width:1"/><rect class="f-line f-thin" x="14" y="47" width="66" height="66"/><line class="f-line" x1="91" y1="80" x2="116" y2="80"/><polyline class="f-line" points="112,76.5 116.5,80 112,83.5"/><line class="f-line f-thin" x1="126" y1="50" x2="228" y2="50"/><line class="f-line f-thin" x1="126" y1="66" x2="228" y2="66"/><line class="f-line f-thin" x1="126" y1="82" x2="228" y2="82"/><line class="f-line f-thin" x1="126" y1="98" x2="228" y2="98"/><line class="f-line f-thin" x1="126" y1="124" x2="228" y2="124"/><rect class="f-node" x="135" y="44.5" width="11" height="11"/><text class="f-mono" x="140.5" y="52.6" font-size="7" text-anchor="middle" style="fill:var(--ink)">H</text><rect class="f-node" x="135" y="60.5" width="11" height="11"/><text class="f-mono" x="140.5" y="68.6" font-size="7" text-anchor="middle" style="fill:var(--ink)">H</text><rect class="f-node" x="135" y="76.5" width="11" height="11"/><text class="f-mono" x="140.5" y="84.6" font-size="7" text-anchor="middle" style="fill:var(--ink)">H</text><rect class="f-node" x="135" y="92.5" width="11" height="11"/><text class="f-mono" x="140.5" y="100.6" font-size="7" text-anchor="middle" style="fill:var(--ink)">H</text><line class="f-line f-thin" x1="176" y1="50" x2="176" y2="117"/><circle class="f-ink" cx="176" cy="50" r="2.7"/><circle class="f-ink" cx="176" cy="66" r="2.7"/><circle class="f-ink" cx="176" cy="82" r="2.7"/><circle class="f-ink" cx="176" cy="98" r="2.7"/><rect class="f-node" x="169" y="117" width="14" height="14" style="stroke:var(--accent)"/><text class="f-mono" x="176" y="126.6" font-size="7" text-anchor="middle" style="fill:var(--accent)">R</text><line class="f-line f-thin" x1="206" y1="50" x2="206" y2="117"/><circle class="f-ink" cx="206" cy="50" r="2.7"/><circle class="f-node" cx="206" cy="66" r="2.7"/><circle class="f-ink" cx="206" cy="82" r="2.7"/><circle class="f-node" cx="206" cy="98" r="2.7"/><rect class="f-node" x="199" y="117" width="14" height="14" style="stroke:var(--accent)"/><text class="f-mono" x="206" y="126.6" font-size="7" text-anchor="middle" style="fill:var(--accent)">R</text></svg><figcaption><span class="fig-no">Fig. 03</span>An image of <i>N</i> pixels (left) encoded in <i>O</i>(log <i>N</i>) qubits (right, schematic): Hadamard gates place the position qubits in superposition, and rotations controlled by pixel position write the colour.</figcaption></figure>
+</section>
+<section aria-labelledby="h-brief">
+<h2 id="h-brief">In brief</h2>
+<p class="in-brief">An image of <i>N</i> pixels occupies <i>N</i> numbers in classical memory but can be encoded in the state of only <i>O</i>(log <i>N</i>) qubits. How the encoding is done matters, both for how strongly image information is compressed and for how well the encoded images can be learned. We compare four quantum image representations, the tensor network representation (TNR), FRQI, NEQR and QPIE, by examining the matrices of overlaps between the quantum states they produce, and find that FRQI and QPIE compress image information more strongly than TNR and NEQR. Using each encoding as a quantum kernel for binary classification of MNIST and Fashion-MNIST images, we find accuracy comparable to a classical linear kernel at an exponentially smaller storage cost. The paper also states the main caveat: loading classical data exactly into a quantum state can itself be costly, and efficient loading remains an open problem for any practical advantage.</p>
+</section>
+<section aria-labelledby="h-abs">
+<h2 id="h-abs">Abstract</h2>
+<div class="abstract"><p>In the era of big data and artificial intelligence, the increasing volume of data and the demand to solve more and more complex computational challenges are two driving forces for improving the efficiency of data storage, processing and analysis. Quantum image processing (QIP) is an interdisciplinary field between quantum information science and image processing, which has the potential to alleviate some of these challenges by leveraging the power of quantum computing. In this work, we compare and examine the compression properties of four different Quantum Image Representations (QImRs): namely, Tensor Network Representation (TNR), Flexible Representation of Quantum Image (FRQI), Novel Enhanced Quantum Representation NEQR, and Quantum Probability Image Encoding (QPIE). Our simulations show that FRQI and QPIE perform a higher compression of image information than TNR and NEQR. Furthermore, we investigate the trade-off between accuracy and memory in binary classification problems, evaluating the performance of quantum kernels based on QImRs compared to the classical linear kernel. Our results indicate that quantum kernels provide comparable classification average accuracy but require exponentially fewer resources for image storage.</p></div>
+<p class="source-note">Abstract as posted on <a href="https://arxiv.org/abs/2507.22039">arXiv:2507.22039</a> (version 2).</p>
+</section>
+<section aria-labelledby="h-glance">
+<h2 id="h-glance">At a glance</h2>
+<dl class="glance"><dt>Question</dt><dd>How do different quantum encodings of an image compress it, and what does compression cost in classification accuracy?</dd><dt>Approach</dt><dd>Gram matrices of state overlaps for four encodings (TNR, FRQI, NEQR, QPIE); quantum kernels in support vector machines compared with a classical linear kernel.</dd><dt>Data</dt><dd>MNIST and Fashion-MNIST, binary classification tasks.</dd><dt>Result</dt><dd>FRQI and QPIE compress most; quantum kernels match the linear kernel’s average accuracy with exponentially less storage.</dd><dt>Collaboration</dt><dd>University of Florence and INFN.</dd></dl>
+</section>
+<section aria-labelledby="h-eq">
+<h2 id="h-eq">Key relation</h2>
+<div class="equation">\[|I\rangle = \frac{1}{\sqrt{N}} \sum_{P=0}^{N-1} |C_P\rangle \otimes |P\rangle\]</div>
+<p>The general form of a quantum image: each of the \(N\) pixels contributes its position \(|P\rangle\) entangled with its colour \(|C_P\rangle\). The four representations differ in how these two registers are built.</p>
+</section>
+<section aria-labelledby="h-cite">
+<h2 id="h-cite">Cite</h2>
+<div class="bibtex"><button class="button copy" type="button" hidden>Copy BibTeX</button><pre>@article{parigi2026quantum,
+  title   = {Analysis of quantum image representations for supervised classification},
+  author  = {Parigi, Marco and Khosrojerdi, Mehran and Caruso, Filippo and Banchi, Leonardo},
+  journal = {AVS Quantum Science},
+  volume  = {8},
+  number  = {1},
+  pages   = {013801},
+  year    = {2026},
+  doi     = {10.1116/5.0296376}
+}</pre></div>
+</section>
+<section aria-labelledby="h-rel">
+<h2 id="h-rel">Related on this site</h2>
+<ul class="related"><li><span class="meta">02 · 2025</span><a href="/research/few-measurements-phase-classification/">Learning to Classify Quantum Phases of Matter with a Few Measurements</a><br><span class="muted" style="font-size:.92rem">Quantum kernels applied to quantum, rather than classical, data.</span></li></ul>
+</section>
+</div>
+<aside class="aside-box" aria-label="Read and access">
+<div>
+<h2>Read</h2>
+<ul class="aside-links"><li class="primary"><a href="https://doi.org/10.1116/5.0296376"><span>Read the article</span><span class="muted">Open access<span class="arrow" aria-hidden="true">↗</span></span></a></li><li><a href="https://arxiv.org/abs/2507.22039"><span>arXiv</span><span class="muted">2507.22039<span class="arrow" aria-hidden="true">↗</span></span></a></li><li><a href="https://arxiv.org/pdf/2507.22039"><span>Preprint PDF</span><span class="muted">arXiv<span class="arrow" aria-hidden="true">↗</span></span></a></li></ul>
+<p class="aside-note">DOI <a href="https://doi.org/10.1116/5.0296376">10.1116/5.0296376</a></p>
+</div>
+<div>
+<h2>Status</h2>
+<p class="meta" style="color:var(--ink-2)">Journal article · open access<br>2026</p>
+</div>
+</aside>
+</div>
+<nav class="pager" aria-label="Other papers"><a class="prev" href="/research/few-measurements-phase-classification/"><span class="meta">← Earlier · 02</span><span>Classifying quantum phases with a few measurements</span></a><a class="next" href="/research/unsupervised-quantum-phases/"><span class="meta">Later · 04 →</span><span>Unsupervised recognition of quantum phases</span></a></nav>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>
+<h2>Mehran Khosrojerdi</h2>
+<p>Postdoctoral researcher<br>Faculty of Computer and Information Science<br>University of Ljubljana</p>
+<p><a href="mailto:mehran.khosrojerdi@fri.uni-lj.si">mehran.khosrojerdi@fri.uni-lj.si</a></p>
+</div>
+<div>
+<h2>Site</h2>
+<ul>
+<li><a href="/research/">Research &amp; publications</a></li>
+<li><a href="/interests/">Research interests</a></li>
+<li><a href="/about/">About</a></li>
+<li><a href="/notebook/">Notebook</a></li>
+<li><a href="/cv/">Curriculum vitae</a></li>
+</ul>
+</div>
+<div>
+<h2>Elsewhere</h2>
+<ul>
+<li><a href="https://github.com/mehrankhosrojerdi">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/mehran-khosrojerdi-a2809212b">LinkedIn</a></li>
+<li><a href="/files/Mehran_Khosrojerdi_CV.pdf">CV (PDF)</a></li>
+</ul>
+<p class="colophon">Set in Newsreader and IBM Plex Mono. Updated December 2026.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>
